@@ -2,3 +2,5 @@ node_modules
 dist
 .shots
 .vite.log
+.vercel
+.env*
