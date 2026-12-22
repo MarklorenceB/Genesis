@@ -1,0 +1,19 @@
+@import '@fontsource-variable/geologica/index.css';
+:root { --bone: #efe6d8; --ease: cubic-bezier(.2, .7, .1, 1); }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; color: var(--bone); font-family: 'Geologica Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+canvas { position: fixed; inset: 0; width: 100vw; height: 100dvh; display: block; touch-action: none; }
+.quiet canvas, .fine canvas { cursor: none; }
+#line { position: fixed; left: 0; right: 0; bottom: clamp(64px, 11vh, 112px); padding: 0 24px; text-align: center; font-size: clamp(17px, 1.65vw, 25px); font-weight: 320; letter-spacing: .012em; line-height: 1.45; pointer-events: none; opacity: 0; text-shadow: 0 0 2px rgba(0,0,0,.8), 0 0 7px rgba(0,0,0,.75), 0 0 20px rgba(0,0,0,.8), 0 0 44px rgba(0,0,0,.8), 0 0 80px rgba(0,0,0,.6); text-wrap: balance; }
+#begin { position: fixed; left: 50%; top: 61%; transform: translateX(-50%); font: inherit; font-size: clamp(15px, 1.15vw, 18px); font-weight: 250; color: var(--bone); background: none; border: 0; padding: 14px 22px; opacity: 0; transition: opacity 1.4s var(--ease); cursor: pointer; }
+#begin.sound { top: auto; bottom: clamp(12px, 2.6vh, 28px); transition-property: opacity; } #begin.on { opacity: .9; } #begin.on:hover { opacity: 1; } #begin.gone { opacity: 0; pointer-events: none; transition-duration: .5s; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
+#hands { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 0 clamp(14px, 2.2vw, 34px) clamp(10px, 2vh, 22px); opacity: 0; transition: opacity .9s var(--ease); pointer-events: none; }
+#hands.on, #hands:focus-within { opacity: 1; } #hands.on button, #hands:focus-within button { pointer-events: auto; }
+#hands button { font: inherit; font-size: 14px; font-weight: 300; color: var(--bone); opacity: .62; background: none; border: 0; padding: 10px; cursor: pointer; text-shadow: 0 0 10px rgba(0,0,0,.8); transition: opacity .3s; } #hands button:hover { opacity: 1; }
+button:focus-visible { outline: 1px solid var(--bone); outline-offset: 3px; border-radius: 2px; }
+#orbit { position: fixed; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; pointer-events: none; opacity: 0; transition: opacity .5s; mix-blend-mode: difference; } .fine #orbit.on { opacity: .85; }
+#orbit circle { fill: none; stroke: #fff; } #orbit .p { stroke-width: 1.4; } #orbit .r { stroke-width: .6; opacity: .3; } #orbit .d { fill: #fff; stroke: none; }
+#fail { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; padding: 10vw; font-weight: 300; line-height: 1.6; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* one invitation at a time */
+#begin.sound:not(.gone) ~ #hands #sound { visibility: hidden; }
